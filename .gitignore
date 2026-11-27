@@ -1,0 +1,29 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+app/config.php
+
+# Dependencies and package managers
+vendor/
+node_modules/
+composer.lock
+
+# Logs and runtime files
+*.log
+storage/logs/
+storage/cache/
+cache/
+tmp/
+
+# PHP and IDE files
+.phpunit.result.cache
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
