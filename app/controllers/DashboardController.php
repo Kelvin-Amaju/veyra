@@ -10,7 +10,11 @@ class DashboardController extends Controller
 {
     public function index(): void
     {
-        $this->page('dashboard/index', 'Overview', 'home');
+        if (session_status() !== PHP_SESSION_ACTIVE) session_start();
+        $userId = (int) ($_SESSION['user_id'] ?? 0);
+        $user = $userId > 0 ? \App\Models\User::findById($userId) : null;
+
+        $this->page('dashboard/index', 'Overview', 'home', ['user' => $user]);
     }
 
     public function transactions(): void

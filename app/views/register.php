@@ -24,7 +24,8 @@
                 <h1>Start with Veyra</h1>
                 <p>A few details and you’re ready to go.</p>
             </div>
-            <form class="form-card" action="verify-otp.php" method="get">
+            <form class="form-card" action="register.php" method="post">
+                <?php if (!empty($error)): ?><div class="alert alert-danger py-2"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></div><?php endif; ?>
                 <label>Full name</label>
                 <input class="form-control" name="name" placeholder="Enter your full name" required>
                 <label>Email address</label>

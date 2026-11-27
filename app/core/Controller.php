@@ -12,12 +12,12 @@ abstract class Controller
         require VIEW_PATH . '/' . $view . '.php';
     }
 
-    protected function page(string $view, string $pageTitle, string $activePage): void
+    protected function page(string $view, string $pageTitle, string $activePage, array $data = []): void
     {
-        $this->render($view, [
+        $this->render($view, array_merge($data, [
             'page_title' => $pageTitle,
             'active_page' => $activePage,
             'layout_prefix' => '../',
-        ]);
+        ]));
     }
 }

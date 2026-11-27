@@ -251,14 +251,13 @@ document.addEventListener("DOMContentLoaded", () => {
      Profile edit
      ------------------------------------------------------------------ */
   const edit = $("#edit-profile");
+  const save = $("#save-profile");
   if (edit) {
     edit.addEventListener("click", () => {
-      const inputs = $$(".profile-form input");
-      const editing = inputs.some((input) => input.disabled);
-      inputs.forEach((input) => (input.disabled = !editing));
-      edit.innerHTML = editing
-        ? '<i class="bi bi-check2"></i> Save'
-        : '<i class="bi bi-pencil"></i> Edit';
+      $$(".profile-form input[name='name'], .profile-form input[name='email'], .profile-form input[name='phone']")
+        .forEach((input) => (input.disabled = false));
+      save?.classList.remove("d-none");
+      edit.classList.add("d-none");
     });
   }
 

@@ -24,9 +24,10 @@
                 <h1>Good to see you.</h1>
                 <p>Sign in to continue to your account.</p>
             </div>
-            <form class="form-card" action="dashboard/index.php" method="get">
-                <label>Phone number</label>
-                <div class="input-group"><span class="input-group-text">+234</span><input class="form-control" type="tel" name="phone" placeholder="801 234 5678" required></div>
+            <form class="form-card" action="login.php" method="post">
+                <?php if (!empty($error)): ?><div class="alert alert-danger py-2"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></div><?php endif; ?>
+                <label>Email address</label>
+                <input class="form-control" type="email" name="email" placeholder="you@example.com" required>
                 <label>Password</label>
                 <div class="password-wrap"><input class="form-control" type="password" name="password" placeholder="Enter your password" required><button type="button" class="password-toggle"><i class="bi bi-eye"></i></button></div>
                 <div class="form-between"><label class="check-label"><input type="checkbox" name="remember"> Remember me</label><a href="#">Forgot password?</a></div>

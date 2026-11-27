@@ -24,7 +24,7 @@
                 <h1>Verify your number</h1>
                 <p>Enter the 6-digit code sent to your phone.</p>
             </div>
-            <form class="form-card" action="dashboard/index.php" method="get">
+            <form class="form-card" action="verify-otp.php" method="post">
                 <div class="otp-inputs">
                     <input maxlength="1" inputmode="numeric" aria-label="Digit 1">
                     <input maxlength="1" inputmode="numeric" aria-label="Digit 2">

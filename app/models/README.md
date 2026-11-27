@@ -1,11 +1,9 @@
 # Models
 
-Empty scaffold. Veyra is currently a fixed-UI interface with no database or
-data layer.
+Database-backed models:
 
-When a backend is added, put plain model classes here (e.g. `Account.php`,
-`Transaction.php`, `Bank.php`, `Recipient.php`), autoloaded as
-`App\Models\Account` etc. via `app/bootstrap.php`.
+- `App\Core\Database` — shared PDO MySQL connection.
+- `App\Models\User` — create, find, and validate users.
+- `App\Models\Session` — create and revoke database sessions.
 
-Views must stay under `app/views/` and receive data only through their
-controller.
+The app connects to MySQL using environment variables or the Laragon defaults in `app/config.php`.
